@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-ON! Fan Page</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+      color: #333;
+    }
+
+    header {
+      background-color: #ff69b4;
+      color: white;
+      text-align: center;
+      padding: 1.5rem 0;
+      font-size: 1.8rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #ff69b4;
+      text-align: center;
+    }
+
+    .character-choice {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin-top: 20px;
+    }
+
+    .character {
+      text-align: center;
+      flex: 1 1 150px;
+      margin: 10px;
+      border: 2px solid #ff69b4;
+      border-radius: 10px;
+      padding: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .character:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    .character img {
+      width: 100%;
+      max-width: 150px;
+      border-radius: 10px;
+    }
+
+    #fav-result {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 20px;
+      font-size: 1.2rem;
+    }
+
+    .comment-section {
+      margin-top: 40px;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      resize: none;
+      font-family: inherit;
+    }
+
+    button {
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff85c1;
+    }
+
+    #comment-list {
+      margin-top: 20px;
+    }
+
+    .comment {
+      background-color: #fff0f5;
+      border-left: 5px solid #ff69b4;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .reactions {
+      display: flex;
+      gap: 10px;
+      margin-top: 5px;
+    }
+
+    .reaction-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: transform 0.2s;
+    }
+
+    .reaction-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .reaction-count {
+      font-size: 0.9rem;
+      color: #555;
+      margin-left: 3px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      color: #555;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        font-size: 1.4rem;
+      }
+      .character img {
+        max-width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🎶 Welcome to the K-ON! Fan Page 🎶
+  </header>
+
+  <main>
+    <h2>Who’s Your Favorite K-ON! Character?</h2>
+    <div class="character-choice">
+      <div class="character" onclick="chooseFav('Yui Hirasawa')">
+        <img src="https://i.imgur.com/0EoK3MA.png" alt="Yui">
+        <p>Yui Hirasawa</p>
+      </div>
+      <div class="character" onclick="chooseFav('Mio Akiyama')">
+        <img src="https://i.imgur.com/PKD0u0M.png" alt="Mio">
+        <p>Mio Akiyama</p>
+      </div>
+      <div class="character" onclick="chooseFav('Ritsu Tainaka')">
+        <img src="https://i.imgur.com/KRJcxRw.png" alt="Ritsu">
+        <p>Ritsu Tainaka</p>
+      </div>
+      <div class="character" onclick="chooseFav('Tsumugi Kotobuki')">
+        <img src="https://i.imgur.com/z7M2bC8.png" alt="Mugi">
+        <p>Tsumugi Kotobuki</p>
+      </div>
+      <div class="character" onclick="chooseFav('Azusa Nakano')">
+        <img src="https://i.imgur.com/t5NXY0B.png" alt="Azusa">
+        <p>Azusa Nakano</p>
+      </div>
+    </div>
+
+    <div id="fav-result"></div>
+
+    <div class="comment-section">
+      <h2>💬 Share Your Thoughts!</h2>
+      <textarea id="comment-input" rows="3" placeholder="Type your comment here..."></textarea><br>
+      <button onclick="addComment()">Post Comment</button>
+
+      <div id="comment-list"></div>
+    </div>
+  </main>
+
+  <footer>
+    Made with 💖 by a K-ON! Fan
+  </footer>
+
+  <script>
+    function chooseFav(name) {
+      document.getElementById("fav-result").innerHTML = 
+        `🎸 Your favorite K-ON! character is <span style="color:#ff69b4">${name}</span>!`;
+    }
+
+    function addComment() {
+      const input = document.getElementById("comment-input");
+      const commentText = input.value.trim();
+
+      if (commentText === "") return alert("Please write something before posting!");
+
+      const commentList = document.getElementById("comment-list");
+      const newComment = document.createElement("div");
+      newComment.classList.add("comment");
+      newComment.innerHTML = `
+        <p>${commentText}</p>
+        <div class="reactions">
+          <button class="reaction-btn" onclick="react(this, 'love')">❤️ <span class='reaction-count'>0</span></button>
+          <button class="reaction-btn" onclick="react(this, 'funny')">😂 <span class='reaction-count'>0</span></button>
+          <button class="reaction-btn" onclick="react(this, 'wow')">😮 <span class='reaction-count'>0</span></button>
+        </div>
+      `;
+
+      commentList.prepend(newComment);
+      input.value = "";
+    }
+
+    function react(button, type) {
+      const countSpan = button.querySelector(".reaction-count");
+      let count = parseInt(countSpan.textContent);
+      count++;
+      countSpan.textContent = count;
+      button.style.transform = "scale(1.3)";
+      setTimeout(() => (button.style.transform = "scale(1)"), 150);
+    }
+  </script>
+</body>
+</html>
